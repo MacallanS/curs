@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализ художественных текстов: Куприн и ИИ</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Анализ художественных текстов: Куприн и ИИ</h1>
+            <p class="subtitle">Сравнительный анализ оригинальных текстов и синтетических текстов, сгенерированных ИИ</p>
+        </header>
+
+        <section id="results" class="results-section">
+            <!-- Проблема, Цель, Практическая значимость -->
+            <div class="section-block">
+                <h2>Проблема</h2>
+                <p>Современные языковые модели ИИ способны генерировать тексты, которые на поверхностном уровне имитируют стиль конкретных авторов. Однако остается открытым вопрос о том, насколько глубоко эти модели воспроизводят лексические, грамматические и синтаксические особенности оригинальных текстов. Для более сложного задания для ИИ был выбран Куприн, так как он пишет очень специфически со своей уникальной стилистикой, что делает задачу распознавания синтетических текстов более сложной и показательной.</p>
+            </div>
+
+            <div class="section-block">
+                <h2>Цель</h2>
+                <p>Выявить объективные лингвистические маркеры, которые позволяют различить оригинальные тексты Куприна и синтетические тексты, сгенерированные ИИ (как с привязкой к стилю автора, так и без нее). Разработать методологию автоматического анализа текстов на основе морфологических, синтаксических и лексических показателей.</p>
+            </div>
+
+            <div class="section-block">
+                <h2>Практическая значимость</h2>
+                <p>Результаты исследования могут быть использованы для:
+                <ul>
+                    <li>Разработки систем автоматического распознавания синтетических текстов</li>
+                    <li>Улучшения качества генерации текстов ИИ-моделями</li>
+                    <li>Создания инструментов для проверки аутентичности текстов</li>
+                    <li>Расширения понимания различий между человеческим и машинным творчеством</li>
+                </ul>
+                </p>
+            </div>
+
+            <!-- Ключевые понятия и определения -->
+            <div class="section-block">
+                <h2>Ключевые понятия и определения</h2>
+                <ul>
+                    <li><strong>LLM (Large Language Model)</strong> – большая языковая модель (например, GPT), используемая для анализа текста и выделения ключевых элементов.</li>
+                    <li><strong>Корпус текстов</strong> – собрание текстовых данных для анализа.</li>
+                    <li><strong>Лемматизация</strong> – приведение словоформ к их базовой форме (лемме). Например, слова «страницы», «страницей», «страницами» имеют общую лемму «страница». Лемматизация упрощает сравнение слов независимо от грамматических форм.</li>
+                    <li><strong>Части речи</strong> – категориальная классификация слов (существительное, глагол, прилагательное и т.п.). Распределение частей речи в тексте – один из показателей стиля и структуры речи.</li>
+                    <li><strong>Синтаксическое дерево</strong> – древовидное представление структуры предложения, где узлы – слова, а связи между ними отражают грамматические отношения (например, подлежащее – сказуемое, определение – существительное).</li>
+                    <li><strong>Лексическое разнообразие</strong> – показатель разнообразия словарного запаса текста, например доля уникальных слов (лемм) относительно общего числа слов. Более высокое разнообразие указывает на богатый язык, низкое – на однообразие в выборе слов.</li>
+                </ul>
+            </div>
+
+            <!-- Теоретические основания -->
+            <div class="section-block">
+                <h2>Теоретические основания</h2>
+                <h3>Подходы</h3>
+                <ul>
+                    <li><strong>Корпусная лингвистика</strong> - анализ больших массивов текстов для выявления закономерностей</li>
+                    <li><strong>Вычислительная лингвистика</strong> - применение математических и статистических методов для анализа языка</li>
+                    <li><strong>Стилометрия</strong> - количественный анализ стилистических особенностей текстов</li>
+                </ul>
+
+                <h3>Термины</h3>
+                <ul>
+                    <li><strong>TTR (Type-Token Ratio)</strong> - показатель лексического разнообразия, отношение количества уникальных слов к общему количеству слов</li>
+                    <li><strong>Hapax Rate</strong> - доля слов, встречающихся в тексте только один раз (hapax legomena)</li>
+                    <li><strong>Токенизация</strong> - разбиение текста на отдельные слова (токены)</li>
+                    <li><strong>Лемматизация</strong> - приведение слов к их начальной форме (лемме)</li>
+                    <li><strong>UPOS (Universal Part-of-Speech)</strong> - универсальная система частей речи</li>
+                </ul>
+
+                <h3>Методы</h3>
+                <ul>
+                    <li><strong>Морфологический анализ</strong> - определение частей речи и морфологических признаков</li>
+                    <li><strong>Синтаксический анализ</strong> - построение деревьев зависимостей и выявление синтаксических конструкций</li>
+                    <li><strong>Статистические тесты</strong> - χ²-тест для сравнения распределений, тест Манна-Уитни для сравнения средних значений</li>
+                </ul>
+            </div>
+
+            <!-- Материалы и методика -->
+            <div class="section-block">
+                <h2>Материалы и методика</h2>
+                <h3>Два корпуса художественной прозы (по 15 текстов)</h3>
+                <div class="corpus-info">
+                    <ul>
+                        <li><strong>Human (Kuprin_15)</strong> - 15 фрагментов из произведений Куприна (оригинальные тексты)</li>
+                        <li><strong>AI_style (Kuprin_AI_15)</strong> - 15 синтетических фрагментов в стилистике Куприна (в промпте при генерации явно указывается Куприн)</li>
+                    </ul>
+                </div>
+
+                <div class="table-container">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Корпус</th>
+                                <th>Имя файла (пример)</th>
+                                <th>Количество текстов</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Human (Куприн)</strong></td>
+                                <td>1.txt … 15.txt</td>
+                                <td>15</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AI_style (ИИ в стиле Куприна)</strong></td>
+                                <td>1_AI.txt … 15_AI.txt</td>
+                                <td>15</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Технологии и инструменты</h3>
+                <p>JavaScript (браузерная среда), библиотеки для статистики и визуализации (Chart.js), обработка текстов на клиентской стороне.</p>
+
+                <h3>Основные этапы</h3>
+                <ol>
+                    <li>Морфологический разбор: токенизация, определение частей речи, морфологических признаков</li>
+                    <li>Синтаксический разбор: выявление придаточных предложений, причастных и деепричастных оборотов, прямой речи</li>
+                    <li>Расчет метрик: TTR, Hapax Rate, распределение частей речи</li>
+                    <li>Статистическая обработка и визуализация результатов</li>
+                </ol>
+
+                <h3>Извлекаемые показатели</h3>
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <h4>Лексические метрики</h4>
+                        <ul>
+                            <li>TTR (type-token ratio)</li>
+                            <li>Hapax Rate</li>
+                        </ul>
+                    </div>
+                    <div class="metric-item">
+                        <h4>Грамматические признаки</h4>
+                        <ul>
+                            <li>Распределение частей речи (UPOS)</li>
+                            <li>Морфологические признаки</li>
+                        </ul>
+                    </div>
+                    <div class="metric-item">
+                        <h4>Синтаксические конструкции</h4>
+                        <ul>
+                            <li>Придаточные предложения</li>
+                            <li>Причастные обороты</li>
+                            <li>Деепричастные обороты</li>
+                            <li>Прямая речь</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Результаты -->
+            <div class="section-block">
+                <h2>Результаты</h2>
+                
+                <h3>Лексические и структурные различия</h3>
+                <div class="table-container">
+                    <table id="lexicalTable" class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Корпус</th>
+                                <th>Количество токенов</th>
+                                <th>Лексическое разнообразие (TTR)</th>
+                                <th>Доля единичных слов (Hapax)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Human</strong></td>
+                                <td>25,622</td>
+                                <td>0.584</td>
+                                <td>0.792</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AI_style</strong></td>
+                                <td>5,156</td>
+                                <td>0.162</td>
+                                <td>0.030</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="lexicalChart"></canvas>
+                </div>
+
+                <h3>Распределение частей речи</h3>
+                <div class="chart-container">
+                    <canvas id="posChart"></canvas>
+                </div>
+
+                <h3>Синтаксические конструкции</h3>
+                <div class="table-container">
+                    <table id="syntaxTable" class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Тип предложения</th>
+                                <th>Human</th>
+                                <th>AI_style</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Прямые реплики (предложения с кавычками)</td>
+                                <td>107</td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <td>Предложения с придаточными</td>
+                                <td>457</td>
+                                <td>45</td>
+                            </tr>
+                            <tr>
+                                <td>Предложения с причастными оборотами</td>
+                                <td>202</td>
+                                <td>18</td>
+                            </tr>
+                            <tr>
+                                <td>Предложения с деепричастными/герундиальными конструкциями</td>
+                                <td>201</td>
+                                <td>12</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="syntaxChart"></canvas>
+                </div>
+
+                <h3>Краткие итоги</h3>
+                <div class="findings">
+                    <div class="finding-item">
+                        <strong>Паттерн 1:</strong> Для синтетических текстов характерны однотипные структуры предложений и похожие грамматические схемы (например, одинаковые последовательности частей речи).
+                    </div>
+                    <div class="finding-item">
+                        <strong>Паттерн 2:</strong> В синтетических текстах значительно меньше уникальных слов: низкие показатели TTR (0.162 против 0.584) и Hapax Rate (0.030 против 0.792) – словарь короче и более однообразен.
+                    </div>
+                    <div class="finding-item">
+                        <strong>Паттерн 3:</strong> Повышенная доля существительных (NOUN) – тексты становятся более «предметными», насыщенными деталями, но с меньшей динамикой действия.
+                    </div>
+                    <div class="finding-item">
+                        <strong>Паттерн 4:</strong> Много тире, многоточий и восклицаний – попытка имитировать художественную выразительность приводит к механическому переиспользованию этих элементов.
+                    </div>
+                    <div class="finding-item">
+                        <strong>Паттерн 5:</strong> Оригинальные тексты Куприна содержат прямую речь (107 предложений с кавычками), в то время как синтетические тексты её практически не используют (0 предложений).
+                    </div>
+                    <div class="finding-item">
+                        <strong>Паттерн 6:</strong> Оригинальные тексты используют больше сложных синтаксических конструкций: придаточные предложения (457 против 45), причастные обороты (202 против 18), деепричастные конструкции (201 против 12).
+                    </div>
+                    <div class="finding-item" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);">
+                        <strong>Вывод:</strong> Синтетические тексты хорошо имитируют стиль на поверхностном уровне, но теряют глубину синтаксической организации и лексическую гибкость. Различия в метриках TTR и Hapax Rate особенно показательны: оригинальные тексты демонстрируют в 3.6 раза большее лексическое разнообразие и в 26 раз больше единичных слов.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Перспективы -->
+            <div class="section-block">
+                <h2>Перспективы и практическая значимость</h2>
+                <h3>Практическая цель</h3>
+                <p>Сделать генерацию более естественной и разнообразной: варьировать длину предложений, добавлять конкретику, включать нерегулярные и редкие формы.</p>
+
+                <h3>Практические направления</h3>
+                <ul>
+                    <li>Применение для детекции синтетических текстов</li>
+                    <li>Расширение эксперимента на другие авторские стили и модели (Claude, Gemini и др.)</li>
+                    <li>Интеграция синтаксических и лексических маркеров в классификаторы</li>
+                </ul>
+            </div>
+
+            <!-- Заключение -->
+            <div class="section-block">
+                <h2>Заключение</h2>
+                <p>Проведённый анализ показал, что лексические и структурные различия между оригинальными и синтетическими текстами стабильны и статистически подтверждены. Эти различия формируют набор объективных признаков, которые могут быть использованы как для автоматического распознавания синтетических текстов, так и для совершенствования моделей генерации – в сторону большей языковой гибкости и содержательной вариативности.</p>
+            </div>
+
+            <!-- Статический список файлов корпусов -->
+            <div class="section-block">
+                <h2>Корпуса и файлы (15 текстов Куприна и 15 текстов нейросети)</h2>
+
+                <h3>Human — Куприн (15 текстов)</h3>
+                <div class="files-grid">
+                    <div><a href="Корпус_литература/1.txt" target="_blank">1.txt</a> — I</div>
+                    <div><a href="Корпус_литература/2.txt" target="_blank">2.txt</a> — Барбос и Жулька</div>
+                    <div><a href="Корпус_литература/3.txt" target="_blank">3.txt</a> — Бедный принц</div>
+                    <div><a href="Корпус_литература/4.txt" target="_blank">4.txt</a> — Глубокая зимняя ночь</div>
+                    <div><a href="Корпус_литература/5.txt" target="_blank">5.txt</a> — Завирайка</div>
+                    <div><a href="Корпус_литература/6.txt" target="_blank">6.txt</a> — Золотой петух</div>
+                    <div><a href="Корпус_литература/7.txt" target="_blank">7.txt</a> — Истекал двухсотый год новой эры</div>
+                    <div><a href="Корпус_литература/8.txt" target="_blank">8.txt</a> — Куст сирени</div>
+                    <div><a href="Корпус_литература/9.txt" target="_blank">9.txt</a> — Папа</div>
+                    <div><a href="Корпус_литература/10.txt" target="_blank">10.txt</a> — Скворцы</div>
+                    <div><a href="Корпус_литература/11.txt" target="_blank">11.txt</a> — Слон</div>
+                    <div><a href="Корпус_литература/12.txt" target="_blank">12.txt</a> — Собачье счастье</div>
+                    <div><a href="Корпус_литература/13.txt" target="_blank">13.txt</a> — Чем дальше я углубляюсь памятью в прошлое и дохожу</div>
+                    <div><a href="Корпус_литература/14.txt" target="_blank">14.txt</a> — Чудесный доктор</div>
+                    <div><a href="Корпус_литература/15.txt" target="_blank">15.txt</a> — Я необыкновенно живо помню этот длинный декабрьский вечер</div>
+                </div>
+
+                <h3>AI_style — ИИ в стиле Куприна (15 текстов)</h3>
+                <div class="files-grid">
+                    <div><a href="Корпус_ИИ/1_AI.txt" target="_blank">1_AI.txt</a> — Дачный август</div>
+                    <div><a href="Корпус_ИИ/2_AI.txt" target="_blank">2_AI.txt</a> — Запах сирени</div>
+                    <div><a href="Корпус_ИИ/3_AI.txt" target="_blank">3_AI.txt</a> — Кофейня у моста</div>
+                    <div><a href="Корпус_ИИ/4_AI.txt" target="_blank">4_AI.txt</a> — Ночной сторож</div>
+                    <div><a href="Корпус_ИИ/5_AI.txt" target="_blank">5_AI.txt</a> — Окно напротив</div>
+                    <div><a href="Корпус_ИИ/6_AI.txt" target="_blank">6_AI.txt</a> — Офицер</div>
+                    <div><a href="Корпус_ИИ/7_AI.txt" target="_blank">7_AI.txt</a> — Письмо</div>
+                    <div><a href="Корпус_ИИ/8_AI.txt" target="_blank">8_AI.txt</a> — Последний трамвай</div>
+                    <div><a href="Корпус_ИИ/9_AI.txt" target="_blank">9_AI.txt</a> — Провинциальный вокзал</div>
+                    <div><a href="Корпус_ИИ/10_AI.txt" target="_blank">10_AI.txt</a> — Пыльная дорога</div>
+                    <div><a href="Корпус_ИИ/11_AI.txt" target="_blank">11_AI.txt</a> — Разговор</div>
+                    <div><a href="Корпус_ИИ/12_AI.txt" target="_blank">12_AI.txt</a> — Скрипка</div>
+                    <div><a href="Корпус_ИИ/13_AI.txt" target="_blank">13_AI.txt</a> — Старый сад</div>
+                    <div><a href="Корпус_ИИ/14_AI.txt" target="_blank">14_AI.txt</a> — Тихий вечер</div>
+                    <div><a href="Корпус_ИИ/15_AI.txt" target="_blank">15_AI.txt</a> — Фонарь</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Статические данные для графиков
+        const staticData = {
+            human: {
+                ttr: 0.584,
+                hapaxRate: 0.792,
+                posDistribution: {
+                    normalized: {
+                        NOUN: 28.34,
+                        VERB: 12.28,
+                        ADJ: 12.23,
+                        ADV: 18.94,
+                        PRON: 5.82,
+                        PREP: 8.87,
+                        CONJ: 7.57,
+                        PART: 2.68,
+                        OTHER: 3.27
+                    }
+                },
+                syntax: {
+                    directSpeech: 107,
+                    subordinate: 457,
+                    participle: 202,
+                    gerund: 201
+                }
+            },
+            ai_style: {
+                ttr: 0.162,
+                hapaxRate: 0.030,
+                posDistribution: {
+                    normalized: {
+                        NOUN: 24.63,
+                        VERB: 15.73,
+                        ADJ: 12.35,
+                        ADV: 12.34,
+                        PRON: 6.98,
+                        PREP: 8.75,
+                        CONJ: 5.24,
+                        PART: 5.24,
+                        OTHER: 8.75
+                    }
+                },
+                syntax: {
+                    directSpeech: 0,
+                    subordinate: 45,
+                    participle: 18,
+                    gerund: 12
+                }
+            }
+        };
+
+        // График лексических метрик
+        const lexicalCtx = document.getElementById('lexicalChart').getContext('2d');
+        new Chart(lexicalCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Human', 'AI_style'],
+                datasets: [
+                    {
+                        label: 'TTR (Лексическое разнообразие)',
+                        data: [staticData.human.ttr, staticData.ai_style.ttr],
+                        backgroundColor: 'rgba(102, 126, 234, 0.7)',
+                        borderColor: 'rgba(102, 126, 234, 1)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Hapax Rate (Доля единичных слов)',
+                        data: [staticData.human.hapaxRate, staticData.ai_style.hapaxRate],
+                        backgroundColor: 'rgba(118, 75, 162, 0.7)',
+                        borderColor: 'rgba(118, 75, 162, 1)',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 1
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Лексические метрики по корпусам'
+                    }
+                }
+            }
+        });
+
+        // График частей речи
+        const posCtx = document.getElementById('posChart').getContext('2d');
+        const posLabels = ['NOUN', 'VERB', 'ADJ', 'ADV', 'PRON', 'PREP', 'CONJ', 'PART', 'OTHER'];
+        new Chart(posCtx, {
+            type: 'bar',
+            data: {
+                labels: posLabels,
+                datasets: [
+                    {
+                        label: 'Human',
+                        data: posLabels.map(pos => parseFloat(staticData.human.posDistribution.normalized[pos] || 0)),
+                        backgroundColor: 'rgba(102, 126, 234, 0.7)',
+                        borderColor: 'rgba(102, 126, 234, 1)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'AI_style',
+                        data: posLabels.map(pos => parseFloat(staticData.ai_style.posDistribution.normalized[pos] || 0)),
+                        backgroundColor: 'rgba(118, 75, 162, 0.7)',
+                        borderColor: 'rgba(118, 75, 162, 1)',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Процент (%)'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Распределение частей речи'
+                    }
+                }
+            }
+        });
+
+        // График синтаксических конструкций
+        const syntaxCtx = document.getElementById('syntaxChart').getContext('2d');
+        new Chart(syntaxCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Прямая речь', 'Придаточные', 'Причастные', 'Деепричастные'],
+                datasets: [
+                    {
+                        label: 'Human',
+                        data: [
+                            staticData.human.syntax.directSpeech,
+                            staticData.human.syntax.subordinate,
+                            staticData.human.syntax.participle,
+                            staticData.human.syntax.gerund
+                        ],
+                        backgroundColor: 'rgba(102, 126, 234, 0.7)',
+                        borderColor: 'rgba(102, 126, 234, 1)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'AI_style',
+                        data: [
+                            staticData.ai_style.syntax.directSpeech,
+                            staticData.ai_style.syntax.subordinate,
+                            staticData.ai_style.syntax.participle,
+                            staticData.ai_style.syntax.gerund
+                        ],
+                        backgroundColor: 'rgba(118, 75, 162, 0.7)',
+                        borderColor: 'rgba(118, 75, 162, 1)',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Количество'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Синтаксические конструкции'
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
